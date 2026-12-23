@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Device identity reference
+    url: https://github.com/ambercaravalho/jitterbug-flip-3-android/blob/main/docs/reference/device-identity.md
+    about: What is known about the T440G so far.
+  - name: T440W Android 14 ROM
+    url: https://github.com/ambercaravalho/tcl-flip-4-android
+    about: The TCL Flip 4 5G (T440W) project. Its tools do not apply to the T440G.

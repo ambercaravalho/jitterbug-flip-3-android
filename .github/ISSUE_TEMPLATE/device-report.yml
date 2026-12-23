@@ -1,0 +1,54 @@
+name: Device report
+description: Report what your Jitterbug Flip 3 (T440G) runs and how it behaves over USB.
+title: "[Device report] "
+labels: ["device-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reports from more phones help show whether every T440G runs the same firmware and boot path.
+
+        **Do not paste personal data.** Never attach storage backups or partition dumps, and redact serial numbers, IMEI numbers and phone numbers from any output you paste. Do not select "Wipe data/factory reset" in recovery.
+  - type: input
+    id: model
+    attributes:
+      label: Model and carrier
+      description: Model number from the label or settings, and the carrier or service the phone was sold for.
+      placeholder: T440G, Lively
+    validations:
+      required: true
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Build fingerprint
+      description: The line shown at the top of Android Recovery (power on holding Volume Down), or the build number in Settings.
+      placeholder: TCL/T440G/GFlip_5G_BBH13/TP1A.220624.014/...
+    validations:
+      required: true
+  - type: input
+    id: lively-build
+    attributes:
+      label: Lively or software version
+      description: Any software or app version shown in the phone's settings.
+  - type: input
+    id: host
+    attributes:
+      label: Host computer
+      placeholder: macOS 15 on Apple Silicon
+  - type: textarea
+    id: usb
+    attributes:
+      label: USB identities
+      description: USB vendor and product IDs you saw, and in which mode (Android, power-on, recovery), for example from `lsusb` or `system_profiler SPUSBDataType`.
+      render: text
+  - type: textarea
+    id: adb
+    attributes:
+      label: ADB behavior
+      description: Output of `adb devices -l` and `adb shell getprop ro.build.fingerprint`, with the serial redacted.
+      render: text
+  - type: textarea
+    id: notes
+    attributes:
+      label: Other notes
+      description: Key combinations you tried and what the screen showed, or anything that differs from the device identity reference.

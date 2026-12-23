@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the tooling or documentation is wrong or does not work.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **If a low-level read or write failed, do not reboot the phone.** Keep the tool output, and include the error below.
+
+        Never attach storage backups or partition dumps, and redact serial and IMEI numbers.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Tooling
+        - Recovery or backup
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      placeholder: a commit hash
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or logs
+      description: Redact identifiers before pasting.
+      render: text
+  - type: input
+    id: host
+    attributes:
+      label: Host computer
+      placeholder: macOS 15 on Apple Silicon, Python 3.14

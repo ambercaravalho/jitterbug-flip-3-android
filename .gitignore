@@ -1,0 +1,25 @@
+# Python virtualenv, or a symlink to one outside a cloud-synced folder
+.venv
+
+# Device backups / dumped images (huge, and contain personal data)
+artifacts/backups/*
+!artifacts/backups/.gitkeep
+*.img
+*.bin.dump
+
+# Run logs and captures (contain device identifiers)
+evidence/logs/*
+!evidence/logs/.gitkeep
+*.log
+evidence/captures/
+
+# Partition / image work: carved images and unpack trees (generated, can be huge)
+artifacts/build/
+artifacts/downloads/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS cruft
+.DS_Store
