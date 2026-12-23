@@ -27,15 +27,27 @@ The rules in [AGENTS.md](AGENTS.md) apply to human contributors too. In particul
 
 Issues that need device writes or experiments carry the `device-risk` label.
 
+## Host setup
+
+The low-level tools are vendored, so a clone and the pinned Python packages are all you need. On macOS, install libusb first (`brew install libusb`).
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python tooling/vendor/mtkclient/mtk.py gettargetconfig --help
+```
+
+Run only the commands reviewed in [host tools](docs/reference/host-tools.md), and only from a directory under the ignored `evidence/captures/`.
+
 ## Tests
 
-The documentation tests use only the Python standard library:
+The documentation and vendor tests use only the Python standard library:
 
 ```bash
 python3 -m unittest discover -s tooling/tests
 ```
 
-CI runs them on Linux once per pull request.
+The vendor tests check `tooling/vendor/mtkclient/` against its `SHA256SUMS`. CI runs the tests on Linux once per pull request, then installs `requirements.txt` and checks that the vendored mtkclient imports.
 
 ## Repository layout
 
@@ -43,4 +55,5 @@ CI runs them on Linux once per pull request.
 - `docs/runbooks/`: procedures.
 - `docs/findings/`: one record per research or device session. Completed findings are historical; correct them with a dated addendum or a later session.
 - `tooling/`: scripts and tests.
+- `tooling/vendor/`: third-party tools, vendored unpatched at a pinned commit with a `SHA256SUMS` manifest. Licenses are in [NOTICE](NOTICE).
 - `artifacts/` and `evidence/`: local, ignored outputs. Never commit backups, images, captures or logs.

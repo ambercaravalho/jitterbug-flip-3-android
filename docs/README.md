@@ -1,6 +1,6 @@
 # Documentation
 
-- **Reference:** [device identity](reference/device-identity.md) collects what is known about the T440G, with each fact marked as observed or inferred.
+- **Reference:** [device identity](reference/device-identity.md) collects what is known about the T440G, with each fact marked as observed or inferred. [Host tools](reference/host-tools.md) records the provenance and reviewed behavior of each low-level tool, starting with the vendored mtkclient.
 - **Findings:** one record per research or device session in [findings](findings/), starting from the [session template](findings/SESSION_TEMPLATE.md).
 - **Runbooks:** none yet. Procedures are added to `runbooks/` only after a finding has established them.
 
