@@ -34,7 +34,7 @@ shasum -a 256 -c /path/to/jitterbug-flip-3-android/tooling/vendor/mtkclient/SHA2
 
 - Python 3.14 in the ignored in-repo `.venv`, created with `python3.14 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`.
 - Python dependencies, pinned in [requirements.txt](../../requirements.txt): `pyusb` 1.3.1, `pyserial` 3.5, `colorama` 0.4.6, `pycryptodome` 4.8.0, `pycryptodomex` 3.24.2. PySide6, fusepy, capstone and keystone are not installed. Their imports are guarded or not reached, and mtkclient prints `fuse library not installed` at start.
-- libusb 1.0.30 from Homebrew, macOS.
+- libusb 1.0.30 from Homebrew, macOS. On `darwin`, mtkclient asks pyusb for a backend named `libusb-1.0.so`, which does not load. pyusb then falls back to its default discovery, which finds `/opt/homebrew/lib/libusb-1.0.dylib`. Its kernel-driver detach on the preloader's comm interface fails with `Access denied`, which is harmless because it claims the CDC data interface.
 - Run as `.venv/bin/python tooling/vendor/mtkclient/mtk.py <command>`, from a directory under the ignored `evidence/captures/`. mtkclient writes `hwparam.json` (ME ID and SOC ID) to the current directory, and `logs/log.txt` with `--debugmode`.
 
 ### Reviewed commands
@@ -43,6 +43,14 @@ Only the commands below are reviewed. Any other command needs its own review her
 
 | Command | Device interaction | Notes |
 | --- | --- | --- |
-| `gettargetconfig --skipwdt` | Preloader handshake and read commands only | Without `--skipwdt` it writes the SoC watchdog register. No DA upload, no crash to BROM, no storage access. |
+| `gettargetconfig --skipwdt` | Preloader handshake and read commands only | Without `--skipwdt` it writes the SoC watchdog register. No DA upload, no crash to BROM, no storage access. On the T440G it sent `fd`, `d8`, `fe`, `ff`, `fc`, `e1` and `e7` and nothing else. |
 
 Never pass `--crash`. It deliberately crashes the preloader into BROM.
+
+`--debugmode` prints the ME ID and SOC ID as raw `RX:` hex as well as on their labelled lines. Filter both when quoting the log.
+
+After `gettargetconfig` the T440G did not continue booting. It stayed in the preloader whenever USB power was present, and needed Power plus Volume Down to reach recovery, then "Reboot system now" (seen once; see the finding).
+
+## Passive USB poller
+
+[`tooling/scripts/passive-usb-poll.sh`](../../tooling/scripts/passive-usb-poll.sh) records a timeline of USB IDs from the macOS IORegistry, and saves a device and interface snapshot each time the set of devices changes. It never opens a device, so it can run during any device step, including next to mtkclient. Its snapshots contain USB serial numbers, so write them under `evidence/captures/`.
