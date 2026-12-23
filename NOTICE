@@ -1,0 +1,15 @@
+jitterbug-flip-3-android - NOTICE
+=================================
+
+This repository bundles third-party components. Their licenses and origins are listed below.
+
+1. mtkclient (vendored, unpatched, slimmed)
+   Location: tooling/vendor/mtkclient/
+   Upstream: https://github.com/bkerler/mtkclient
+   Version:  release v2.1.4.1, commit 5a863eece86fcaa97cb8325cf747e0aae3c307e4
+   Author:   (c) B. Kerler and contributors
+   License:  GNU General Public License v3.0 (see tooling/vendor/mtkclient/LICENSE)
+
+   This copy contains only the command-line entry point and the Python sources of mtkclient/Library and mtkclient/config, unmodified. The GUI, Windows DLLs, Tools, the MediaTek Download Agent and preloader binaries, the exploit payloads and the upstream documentation were left out. SHA256SUMS in that directory lists every vendored file; docs/reference/host-tools.md describes how to regenerate and verify it. Because this component is GPLv3, redistribution of this directory must comply with the terms of the GPLv3.
+
+Everything else in this repository is provided under the repository's own LICENSE file unless noted otherwise.
